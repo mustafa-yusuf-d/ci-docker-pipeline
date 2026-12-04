@@ -1,0 +1,23 @@
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Runtime logs
+logs/*.log
+
+# Runtime-generated state
+runtime/
+
+# Local environment / secrets files
+.env
+.env.*
+!.env.example
+
+# Editor temporary files
+nano.save
+*.swp
+*.swo
+*~
+
+# OS metadata
+.DS_Store
