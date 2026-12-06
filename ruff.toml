@@ -1,0 +1,3 @@
+[lint.per-file-ignores]
+# Deliberate: the routes catch any failure and report it, instead of crashing.
+"api/app.py" = ["BLE001"]
