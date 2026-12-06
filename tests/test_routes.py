@@ -31,3 +31,14 @@ class TestRoutes(unittest.TestCase):
         body = response.get_json()
         self.assertEqual(body["database"], "error")
         self.assertEqual(body["message"], "boom")
+
+    @patch("api.app.get_db_connection", side_effect=Exception("boom"))
+    def test_customers_get_failure(self, mock_conn):
+        response = self.client.get("/customers")
+        self.assertEqual(response.status_code, 500)
+        self.assertEqual(response.get_json(), {"error": "boom"})
+
+    def test_customers_post_missing_name(self):
+        response = self.client.post("/customers", json={"email": "mustafa@example.com"})
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.get_json(), {"error": "name and email are required"})
