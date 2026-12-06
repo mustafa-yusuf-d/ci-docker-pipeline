@@ -1,8 +1,8 @@
 import unittest
+from unittest.mock import patch
 
 from api.app import app
 
-from unittest.mock import patch
 
 class TestRoutes(unittest.TestCase):
     def setUp(self):

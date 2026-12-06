@@ -1,8 +1,8 @@
-from flask import Flask, jsonify, request
 import os
-import time
+
 import psycopg2
-from prometheus_client import generate_latest, CONTENT_TYPE_LATEST, Counter, Gauge
+from flask import Flask, jsonify, request
+from prometheus_client import CONTENT_TYPE_LATEST, Counter, Gauge, generate_latest
 
 app = Flask(__name__)
 
