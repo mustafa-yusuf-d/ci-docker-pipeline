@@ -42,7 +42,6 @@ jobs:
           - name: Lint with ruff
             run: ruff check .
 
-
     docker-build:
           needs: ["test", "lint"]
           runs-on: ubuntu-latest
@@ -55,7 +54,26 @@ jobs:
                 with:
                    context: api
                    push: false
+                   load: true
                    tags: multistage-app
                    cache-from: type=gha
                    cache-to: type=gha,mode=max
 
+              - name: Report HIGH and CRITICAL vulnerabilities (non-blocking)
+                uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+                with:
+                   scan-type: "image"
+                   image-ref: "multistage-app"
+                   severity: "CRITICAL,HIGH"
+                   ignore-unfixed: true
+                   format: "table"
+                   exit-code: "0"
+              - name: Fail pipeline on CRITICAL vulnerabilities
+                uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+                with:
+                   scan-type: "image"
+                   image-ref: "multistage-app"
+                   severity: "CRITICAL"
+                   ignore-unfixed: true
+                   format: "table"
+                   exit-code: "1"
