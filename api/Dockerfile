@@ -8,8 +8,6 @@ ENV PATH="/opt/venv/bin:$PATH"
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-#Step 2
-
 FROM python:3.12-slim-bookworm AS runtime
 
 WORKDIR /app
